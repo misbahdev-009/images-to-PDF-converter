@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagestack – Images to PDF</title>
+  <meta name="description" content="Combine JPG, PNG and WEBP images into one PDF. Reorder, compress and choose page size.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Pagestack home">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Pagestack
+    </a>
+    <p class="privacy">Images are processed in memory and never stored.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Turn a pile of images into one tidy PDF.</h1>
+      <p>Drop in JPG, PNG or WEBP files, put them in order, pick a page size and download.</p>
+    </section>
+
+    <div class="layout">
+      <section class="work" aria-label="Images">
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Add images. Click or drop files here.">
+          <div class="sheets" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="drop-text">
+            <strong>Drop images here</strong>
+            <span>or <u>browse your files</u> · JPG, PNG, WEBP · up to 15 MB each, 50 images</span>
+          </div>
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        </div>
+
+        <div id="bar" class="bar" hidden>
+          <span id="count" aria-live="polite"></span>
+          <span class="hint">Drag to reorder, or use the arrows.</span>
+          <button id="clear" class="link" type="button">Remove all</button>
+        </div>
+
+        <ol id="grid" class="grid" aria-label="Uploaded images in PDF order"></ol>
+      </section>
+
+      <aside class="panel" aria-label="PDF settings">
+        <h2>PDF settings</h2>
+
+        <div class="preview-wrap" aria-hidden="true"><div id="pagePreview" class="page-preview"><span id="pageLabel">A4</span></div></div>
+
+        <label class="field">Page size
+          <select id="pageSize">
+            <option value="a4" selected>A4</option>
+            <option value="a3">A3</option>
+            <option value="a5">A5</option>
+            <option value="letter">US Letter</option>
+            <option value="legal">US Legal</option>
+            <option value="fit">Match each image</option>
+          </select>
+        </label>
+
+        <fieldset class="field" id="orientField">
+          <legend>Orientation</legend>
+          <div class="seg">
+            <label><input type="radio" name="orientation" value="auto" checked><span>Auto</span></label>
+            <label><input type="radio" name="orientation" value="portrait"><span>Portrait</span></label>
+            <label><input type="radio" name="orientation" value="landscape"><span>Landscape</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field">Margin
+          <select id="margin">
+            <option value="none">None</option>
+            <option value="small" selected>Small</option>
+            <option value="medium">Medium</option>
+          </select>
+        </label>
+
+        <label class="field">Image quality
+          <select id="quality">
+            <option value="low">Smallest file</option>
+            <option value="medium" selected>Balanced</option>
+            <option value="high">High quality</option>
+            <option value="original">Original (largest)</option>
+          </select>
+        </label>
+
+        <label class="field">File name
+          <input id="fname" type="text" value="images" maxlength="60" autocomplete="off">
+        </label>
+
+        <button id="convert" class="cta" type="button" disabled>Create PDF</button>
+        <div id="progress" class="progress" hidden><div></div></div>
+
+        <div id="result" class="result" hidden>
+          <p><strong>Your PDF is ready.</strong> <span id="resultInfo"></span></p>
+          <a id="download" class="cta alt" href="#" download="images.pdf">Download PDF</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
